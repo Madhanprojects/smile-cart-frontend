@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-import axios from "axios";
+import productsApi from "apis/products";
 import { Typography, Spinner } from "neetoui";
 import { isNotNil, append } from "ramda";
 
@@ -9,16 +9,12 @@ import Carousel from "./Carousel";
 const Product = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [product, setProduct] = useState({});
-  const { name, description, mrp, offer_price, image_urls, image_url } =
-    product;
+  const { name, description, mrp, offer_price, imageUrls, imageUrl } = product;
 
   const fetchProduct = async () => {
     try {
-      const response = await axios.get(
-        "https://smile-cart-backend-staging.neetodeployapp.com/products/infinix-inbook-2"
-      );
-      setProduct(response.data);
-      console.log("Api response", response);
+      const product = await productsApi.show();
+      setProduct(product);
     } catch (error) {
       console.log("An error occurred:", error);
     } finally {
@@ -52,13 +48,13 @@ const Product = () => {
         <div className="mt-16 flex gap-4">
           <div className="w-2/5">
             <div className="flex justify-center gap-16">
-              {isNotNil(image_urls) ? (
+              {isNotNil(imageUrls) ? (
                 <Carousel
-                  imageUrls={append(image_url, image_urls)}
+                  imageUrls={append(imageUrl, imageUrls)}
                   title={name}
                 />
               ) : (
-                <img alt={name} className="w-48" src={image_url} />
+                <img alt={name} className="w-48" src={imageUrl} />
               )}
             </div>
           </div>
