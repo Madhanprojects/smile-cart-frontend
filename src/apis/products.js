@@ -1,8 +1,12 @@
 import axios from "axios";
 
-const show = () =>
-  axios.get(
-    "https://smile-cart-backend-staging.neetodeployapp.com/products/infinix-inbook-2"
-  );
+console.log("products.js file loaded");
+const show = () => {
+  console.log("Came into the show function in the products.js file");
+
+  return axios.get("products/infinix-inbook-2");
+};
+
 const productsApi = { show };
+
 export default productsApi;

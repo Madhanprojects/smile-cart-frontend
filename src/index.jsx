@@ -1,8 +1,8 @@
 import React from "react";
 
-import initializeAxios from "apis/axios";
 import ReactDOM from "react-dom/client";
 
+import initializeAxios from "./apis/axios";
 import App from "./App";
 import "./index.css";
 import reportWebVitals from "./reportWebVitals";

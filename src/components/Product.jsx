@@ -6,14 +6,17 @@ import { isNotNil, append } from "ramda";
 
 import Carousel from "./Carousel";
 
+console.log(productsApi);
 const Product = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [product, setProduct] = useState({});
-  const { name, description, mrp, offer_price, imageUrls, imageUrl } = product;
-
+  const { name, description, mrp, offerPrice, imageUrls, imageUrl } = product;
+  console.log("name:", name);
+  console.log("productsApi:", productsApi);
   const fetchProduct = async () => {
     try {
       const product = await productsApi.show();
+      console.log("Product data:", product);
       setProduct(product);
     } catch (error) {
       console.log("An error occurred:", error);
@@ -25,7 +28,7 @@ const Product = () => {
   useEffect(() => {
     fetchProduct();
   }, []);
-  const totalDiscounts = mrp - offer_price;
+  const totalDiscounts = mrp - offerPrice;
   const discountPercentage = ((totalDiscounts / mrp) * 100).toFixed(1);
   if (isLoading) {
     return (
@@ -41,7 +44,6 @@ const Product = () => {
         <Typography className="py-2 text-4xl font-semibold" style="h1">
           {name}
         </Typography>
-        <p className="py-2 text-4xl font-semibold">Infinix INBOOK</p>
         <hr className="border-2 border-black" />
       </div>
       <div className="mt-6 flex gap-4">
@@ -63,7 +65,7 @@ const Product = () => {
               <Typography>{description}</Typography>
               <Typography>MRP: {mrp}</Typography>
               <Typography className="font-semibold">
-                Offer price: {offer_price}
+                Offer price: {offerPrice}
               </Typography>
               <Typography className="font-semibold text-green-600">
                 {discountPercentage}% off
