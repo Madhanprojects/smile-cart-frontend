@@ -1,13 +1,17 @@
 import { useEffect, useState } from "react";
 
 import productsApi from "apis/products";
-import { Typography, Spinner } from "neetoui";
+import { Header, PageNotFound, PageLoader } from "components/commons";
+import { Typography } from "neetoui";
 import { isNotNil, append } from "ramda";
+import { useParams } from "react-router-dom";
 
 import Carousel from "./Carousel";
 
 console.log(productsApi);
 const Product = () => {
+  const { slug } = useParams();
+  const [isError, setIsError] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [product, setProduct] = useState({});
   const { name, description, mrp, offerPrice, imageUrls, imageUrl } = product;
@@ -15,11 +19,12 @@ const Product = () => {
   console.log("productsApi:", productsApi);
   const fetchProduct = async () => {
     try {
-      const product = await productsApi.show();
+      const product = await productsApi.show(slug);
       console.log("Product data:", product);
       setProduct(product);
     } catch (error) {
       console.log("An error occurred:", error);
+      setIsError(true);
     } finally {
       setIsLoading(false);
     }
@@ -28,24 +33,17 @@ const Product = () => {
   useEffect(() => {
     fetchProduct();
   }, []);
+
+  if (isError) return <PageNotFound />;
   const totalDiscounts = mrp - offerPrice;
   const discountPercentage = ((totalDiscounts / mrp) * 100).toFixed(1);
   if (isLoading) {
-    return (
-      <div className="flex h-screen w-full items-center justify-center">
-        <Spinner />
-      </div>
-    );
+    <PageLoader />;
   }
 
   return (
     <div className="px-6 pb-6">
-      <div>
-        <Typography className="py-2 text-4xl font-semibold" style="h1">
-          {name}
-        </Typography>
-        <hr className="border-2 border-black" />
-      </div>
+      <Header title={name} />
       <div className="mt-6 flex gap-4">
         <div className="mt-16 flex gap-4">
           <div className="w-2/5">

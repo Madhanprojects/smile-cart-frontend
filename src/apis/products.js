@@ -1,12 +1,8 @@
 import axios from "axios";
 
-console.log("products.js file loaded");
-const show = () => {
-  console.log("Came into the show function in the products.js file");
+const fetch = () => axios.get("products");
+const show = slug => axios.get(`products/${slug}`);
 
-  return axios.get("products/infinix-inbook-2");
-};
-
-const productsApi = { show };
+const productsApi = { show, fetch };
 
 export default productsApi;
