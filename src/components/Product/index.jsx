@@ -8,7 +8,6 @@ import { useParams } from "react-router-dom";
 
 import Carousel from "./Carousel";
 
-console.log(productsApi);
 const Product = () => {
   const { slug } = useParams();
   const [isError, setIsError] = useState(false);

@@ -3,6 +3,7 @@ import Product from "components/Product/index";
 import ProductList from "components/ProductList/index";
 import { NavLink, Route, Switch } from "react-router-dom";
 import { Redirect } from "react-router-dom/cjs/react-router-dom.min";
+import routes from "routes";
 
 const App = () => (
   <>
@@ -15,10 +16,10 @@ const App = () => (
       </NavLink>
     </div>
     <Switch>
-      <Route exact component={ProductList} path="/products" />
-      <Route exact component={Product} path="/products/:slug" />
+      <Route exact component={ProductList} path={routes.products.index} />
+      <Route exact component={Product} path={routes.products.show} />
       <Route exact component={Product} path="/product" />
-      <Redirect exact from="/" to="/products" />
+      <Redirect exact from={routes.root} to={routes.products.index} />
       <Route component={PageNotFound} path="*" />
     </Switch>
   </>
