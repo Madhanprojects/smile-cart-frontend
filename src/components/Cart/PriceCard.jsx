@@ -1,6 +1,7 @@
 import classNames from "classnames";
 import { Typography, Button } from "neetoui";
 import { gt, keys } from "ramda";
+import { Trans } from "react-i18next";
 import routes from "routes";
 import useCartItemsStore from "stores/useCartItemsStore";
 
@@ -23,13 +24,18 @@ const PriceCard = ({ totalMrp, totalOfferPrice }) => {
       {isDiscountPresent && (
         <>
           <Typography className="flex justify-between text-green-700">
-            Total discounts:{" "}
-            <span>
-              ${totalDiscounts} ({discountPercentage}%)
-            </span>
+            <Trans
+              components={{ span: <span /> }}
+              i18nKey="totalDiscounts"
+              values={{ discounts: totalDiscounts, discountPercentage }}
+            />
           </Typography>
           <Typography className="flex justify-between">
-            Total offer price: <span>${totalOfferPrice}</span>
+            <Trans
+              components={{ span: <span /> }}
+              i18nKey="offerPrice"
+              values={{ offerPrice: totalOfferPrice }}
+            />
           </Typography>
           <span className="neeto-ui-text-gray-500 text-sm">
             {itemsCount} item(s)

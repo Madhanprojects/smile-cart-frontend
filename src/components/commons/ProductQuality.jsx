@@ -2,10 +2,13 @@ import { useState } from "react";
 
 import ProductQuantity from "components/commons/ProductQuantity";
 import { Delete } from "neetoicons";
-import { Typography, Alert } from "neetoui";
+import { Typography, Alert, Button } from "neetoui";
+import { useTranslation } from "react-i18next";
+import routes from "routes";
 import useCartItemsStore from "stores/useCartItemsStore";
 
 const ProductCard = ({ slug, imageUrl, name, availableQuantity }) => {
+  const { t } = useTranslation();
   const [shouldShowDeleteAlert, setShouldShowDeleteAlert] = useState(false);
 
   const removeCartItem = useCartItemsStore.pickFrom();
@@ -38,6 +41,11 @@ const ProductCard = ({ slug, imageUrl, name, availableQuantity }) => {
           />
         </div>
       </div>
+      <Button
+        className="bg-neutral-800"
+        label={t("buyNow")}
+        to={routes.checkout}
+      />
     </div>
   );
 };
