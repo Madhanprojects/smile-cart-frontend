@@ -18,7 +18,15 @@ const Product = () => {
   const [isError, setIsError] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [product, setProduct] = useState({});
-  const { name, description, mrp, offerPrice, imageUrls, imageUrl } = product;
+  const {
+    name,
+    description,
+    mrp,
+    offerPrice,
+    imageUrls,
+    imageUrl,
+    availableQuantity,
+  } = product;
   console.log("name:", name);
   console.log("productsApi:", productsApi);
   const fetchProduct = async () => {
@@ -72,7 +80,7 @@ const Product = () => {
               <Typography className="font-semibold text-green-600">
                 {discountPercentage}% off
               </Typography>
-              <AddToCart {...{ slug }} />
+              <AddToCart {...{ availableQuantity, slug }} />
             </div>
           </div>
         </div>

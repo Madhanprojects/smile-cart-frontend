@@ -1,12 +1,15 @@
 import { LeftArrow } from "neetoicons";
 import { Typography } from "neetoui";
+import { keys } from "ramda";
 import { AiOutlineShoppingCart } from "react-icons/ai";
 import { useHistory } from "react-router-dom";
 import useCartItemsStore from "src/stores/useCartItemsStore";
 
 const Header = ({ title, shouldShowBackButton = true, actionBlock }) => {
+  const numberOfCartItems = useCartItemsStore(
+    store => keys(store.cartItems).length
+  );
   const history = useHistory();
-  const numberOfCartItems = useCartItemsStore(store => store.cartItems.length);
 
   return (
     <div className="m-2">
