@@ -1,14 +1,21 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useContext } from "react";
 
 import productsApi from "apis/products";
-import { Header, PageNotFound, PageLoader } from "components/commons";
+import {
+  Header,
+  PageNotFound,
+  PageLoader,
+  AddToCart,
+} from "components/commons";
 import { Typography } from "neetoui";
 import { isNotNil, append } from "ramda";
 import { useParams } from "react-router-dom";
+import CartItemsContext from "src/contexts/CartItemsContext";
 
 import Carousel from "./Carousel";
 
 const Product = () => {
+  const [cartItems] = useContext(CartItemsContext);
   const { slug } = useParams();
   const [isError, setIsError] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
@@ -42,7 +49,7 @@ const Product = () => {
 
   return (
     <div className="px-6 pb-6">
-      <Header title={name} />
+      <Header numberOfCartItems={cartItems.length} title={name} />
       <div className="mt-6 flex gap-4">
         <div className="mt-16 flex gap-4">
           <div className="w-2/5">
@@ -67,6 +74,7 @@ const Product = () => {
               <Typography className="font-semibold text-green-600">
                 {discountPercentage}% off
               </Typography>
+              <AddToCart {...{ slug }} />
             </div>
           </div>
         </div>
