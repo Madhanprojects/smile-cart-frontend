@@ -1,4 +1,4 @@
-import { useEffect, useState, useContext } from "react";
+import { useEffect, useState } from "react";
 
 import productsApi from "apis/products";
 import { Header, PageLoader } from "components/commons";
@@ -6,12 +6,10 @@ import useDebounce from "hooks/useDebounce";
 import { Search } from "neetoicons";
 import { Input, NoData } from "neetoui";
 import { isEmpty } from "ramda";
-import CartItemsContext from "src/contexts/CartItemsContext";
 
 import ProductListItem from "./ProductListItem";
 
 const ProductList = () => {
-  const [cartItems] = useContext(CartItemsContext);
   const [searchKey, setSearchKey] = useState("");
   const [isLoading, setIsLoading] = useState(true);
   const deBouncedSearchKey = useDebounce(searchKey);
@@ -38,7 +36,6 @@ const ProductList = () => {
   return (
     <div className="flex flex-col">
       <Header
-        numberOfCartItems={cartItems.length}
         shouldShowBackButton={false}
         title="smile-Cart"
         actionBlock={
