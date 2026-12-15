@@ -1,8 +1,10 @@
 import { keysToSnakeCase } from "neetocist";
+import qs from "qs";
 import { isEmpty, toPairs, pipe, omit } from "ramda";
 
 export const buildUrl = (route, params) => {
   const placeHolders = [];
+
   toPairs(params).forEach(([key, value]) => {
     if (route.includes(`:${key}`)) {
       placeHolders.push(key);
@@ -12,5 +14,5 @@ export const buildUrl = (route, params) => {
 
   const queryParams = pipe(omit(placeHolders), keysToSnakeCase)(params);
 
-  return isEmpty(queryParams) ? route : `${route}?${queryParams}`;
+  return isEmpty(queryParams) ? route : `${route}?${qs.stringify(queryParams)}`;
 };
