@@ -1,8 +1,14 @@
 import { LeftArrow } from "neetoicons";
 import { Typography } from "neetoui";
+import { AiOutlineShoppingCart } from "react-icons/ai";
 import { useHistory } from "react-router-dom";
 
-const Header = ({ title, shouldShowBackButton = true, actionBlock }) => {
+const Header = ({
+  numberOfCartItems,
+  title,
+  shouldShowBackButton = true,
+  actionBlock,
+}) => {
   const history = useHistory();
 
   return (
@@ -14,11 +20,21 @@ const Header = ({ title, shouldShowBackButton = true, actionBlock }) => {
             onClick={history.goBack}
           />
         )}
-        <Typography style="h1" weight="bold">
-          {title}
-        </Typography>
+        <div className="flex items-end space-x-4">
+          <Typography style="h1" weight="bold">
+            {title}
+          </Typography>
+          {actionBlock}
+          <div className="flex flex-col">
+            {numberOfCartItems > 0 && (
+              <span className="neeto-ui-border-black neeto-ui-rounded-full min-w-fit flex h-5 w-5 items-center self-end border p-1">
+                {numberOfCartItems}
+              </span>
+            )}
+            <AiOutlineShoppingCart size="2rem" />
+          </div>
+        </div>
       </div>
-      <div className="flex items-end space-x-4">{actionBlock}</div>
       <hr className="neeto-ui-bg-black h-1" />
     </div>
   );
