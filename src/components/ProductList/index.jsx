@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
-import productsApi from "apis/products";
 import { Header, PageLoader } from "components/commons";
+import { useFetchProducts } from "hooks/reactQuery/useProductsApi";
 import useDebounce from "hooks/useDebounce";
 import { Search } from "neetoicons";
 import { Input, NoData } from "neetoui";
@@ -11,23 +11,12 @@ import ProductListItem from "./ProductListItem";
 
 const ProductList = () => {
   const [searchKey, setSearchKey] = useState("");
-  const [isLoading, setIsLoading] = useState(true);
-  const deBouncedSearchKey = useDebounce(searchKey);
-  useEffect(() => {
-    fetchProducts();
-  }, [deBouncedSearchKey]);
-  const [products, setProducts] = useState([]);
 
-  const fetchProducts = async () => {
-    try {
-      const data = await productsApi.fetch({ searchTerm: deBouncedSearchKey });
-      setProducts(data.products);
-    } catch (error) {
-      console.log("An error occurred:", error);
-    } finally {
-      setIsLoading(false);
-    }
-  };
+  const debouncedSearchKey = useDebounce(searchKey);
+
+  const { data: { products = [] } = {}, isLoading } = useFetchProducts({
+    searchTerm: debouncedSearchKey,
+  });
 
   if (isLoading) {
     <PageLoader />;

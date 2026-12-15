@@ -1,21 +1,25 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useRef } from "react";
 
+import { useShowProduct } from "hooks/reactQuery/useProductsApi";
 import { Left, Right } from "neetoicons";
 import { Button } from "neetoui";
+import { append } from "ramda";
+import { useParams } from "react-router-dom";
 
-const Carousel = ({ imageUrls, title }) => {
+const Carousel = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const timerId = useRef(null);
+  const { slug } = useParams();
 
-  useEffect(() => {
-    timerId.current = setInterval(handleNext, 3000);
+  const timerRef = useRef(null);
 
-    return () => clearInterval(timerId.current);
-  }, []);
+  const { data: { imageUrl, imageUrls: partialImageUrls, title } = {} } =
+    useShowProduct(slug);
+
+  const imageUrls = append(imageUrl, partialImageUrls);
 
   const resetTimer = () => {
-    clearInterval(timerId.current);
-    timerId.current = setInterval(handleNext, 3000);
+    clearInterval(timerRef.current);
+    timerRef.current = setInterval(handleNext, 3000);
   };
 
   const handleNext = () => {

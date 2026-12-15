@@ -1,15 +1,13 @@
-import { useEffect, useState } from "react";
-
-import productsApi from "apis/products";
 import {
   Header,
   PageNotFound,
   PageLoader,
   AddToCart,
 } from "components/commons";
+import { useShowProduct } from "hooks/reactQuery/useProductsApi";
 import useSelectedQuantity from "hooks/useSelectedQuantity";
 import { Typography, Button } from "neetoui";
-import { isNotNil, append } from "ramda";
+import { isNotNil } from "ramda";
 import { useParams } from "react-router-dom";
 import routes from "routes";
 
@@ -18,9 +16,7 @@ import Carousel from "./Carousel";
 const Product = () => {
   const { slug } = useParams();
   const { selectedQuantity, setSelectedQuantity } = useSelectedQuantity(slug);
-  const [isError, setIsError] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
-  const [product, setProduct] = useState({});
+  const { data: product = {}, isLoading, isError } = useShowProduct(slug);
   const {
     name,
     description,
@@ -30,25 +26,6 @@ const Product = () => {
     imageUrl,
     availableQuantity,
   } = product;
-  console.log("name:", name);
-  console.log("productsApi:", productsApi);
-  const fetchProduct = async () => {
-    try {
-      const product = await productsApi.show(slug);
-      console.log("Product data:", product);
-      setProduct(product);
-    } catch (error) {
-      console.log("An error occurred:", error);
-      setIsError(true);
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    fetchProduct();
-  }, []);
-
   if (isError) return <PageNotFound />;
   const totalDiscounts = mrp - offerPrice;
   const discountPercentage = ((totalDiscounts / mrp) * 100).toFixed(1);
@@ -64,10 +41,7 @@ const Product = () => {
           <div className="w-2/5">
             <div className="flex justify-center gap-16">
               {isNotNil(imageUrls) ? (
-                <Carousel
-                  imageUrls={append(imageUrl, imageUrls)}
-                  title={name}
-                />
+                <Carousel />
               ) : (
                 <img alt={name} className="w-48" src={imageUrl} />
               )}
