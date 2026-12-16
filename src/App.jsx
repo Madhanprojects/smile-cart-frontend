@@ -13,7 +13,7 @@ const App = () => (
     <Route exact component={Product} path="/product" />
     <Redirect exact from={routes.root} to={routes.products.index} />
     <Route exact component={Cart} path={routes.cart} />
-    <Route exact component={CheckOut} path={routes.checkout} />
+    <Route exact component={CheckOut} path={routes.checkOut} />
     <Route component={PageNotFound} path="*" />
   </Switch>
 );
