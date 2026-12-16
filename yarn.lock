@@ -1948,10 +1948,23 @@
   resolved "https://registry.npmjs.org/@bcoe/v8-coverage/-/v8-coverage-0.2.3.tgz"
   integrity sha512-0hYQ8SB4Db5zvZB4axdMHGwEaQjkZzFjQiN9LVYvIFB2nSUHW9tYpxWriPrWDASIxiaXax83REcLxuSdnGPZtw==
 
+"@bigbinary/babel-preset-neeto@^1.2.0":
+  version "1.2.0"
+  resolved "https://registry.yarnpkg.com/@bigbinary/babel-preset-neeto/-/babel-preset-neeto-1.2.0.tgz#3f7ce695248a469bbcd592f21efd7724fd483d27"
+  integrity sha512-OCdHcx/xcgNMLLAhPGvPkVr65/3iEyHK7uuKzcXx1RTRQ6Sy4uN4Z+hO4P1Ki991jArwOpWyEOI/eI5CjCxctA==
+  dependencies:
+    "@bigbinary/neeto-cist" "^1.0.4"
+    ramda "^0.29.0"
+
 "@bigbinary/neeto-cist@1.0.6":
   version "1.0.6"
   resolved "https://registry.npmjs.org/@bigbinary/neeto-cist/-/neeto-cist-1.0.6.tgz"
   integrity sha512-UebvniTSUyNYOIZMiNSDpV4HqHtwvYfaUaE3+C4ZBSY44csUCRgwOeD0njU3rQpE5eAL+e6KYsV9moRz4/uc0g==
+
+"@bigbinary/neeto-cist@^1.0.4":
+  version "1.0.17"
+  resolved "https://registry.yarnpkg.com/@bigbinary/neeto-cist/-/neeto-cist-1.0.17.tgz#bcdedc78825a1bbbe462ea14ffd74642c956362f"
+  integrity sha512-A0SgQFZYZKLyj6ygnc/yU1UST7PSAC6Qg44guOzyFnwmc3ZqvBBETXNkYxctg7A54nfpE67MQaF3iNovX2vnZw==
 
 "@bigbinary/neeto-icons@1.17.6":
   version "1.17.6"
@@ -9253,7 +9266,7 @@ raf@^3.4.1:
   dependencies:
     performance-now "^2.1.0"
 
-ramda@^0.29.1:
+ramda@^0.29.0, ramda@^0.29.1:
   version "0.29.1"
   resolved "https://registry.npmjs.org/ramda/-/ramda-0.29.1.tgz"
   integrity sha512-OfxIeWzd4xdUNxlWhgFazxsA/nl3mS4/jGZI5n00uWOoSSFRhC1b6gl6xvmzUamgmqELraWp0J/qqVlXYPDPyA==
@@ -11367,7 +11380,7 @@ webpack-dev-middleware@^5.3.4:
     range-parser "^1.2.1"
     schema-utils "^4.0.0"
 
-webpack-dev-server@^4.6.0:
+webpack-dev-server@^4.13.1:
   version "4.15.2"
   resolved "https://registry.yarnpkg.com/webpack-dev-server/-/webpack-dev-server-4.15.2.tgz#9e0c70a42a012560860adb186986da1248333173"
   integrity sha512-0XavAZbNJ5sDrCbkpWL8mia0o5WPOd2YGtxrEiZkBK9FjLppIUK2TgxK6qGD2P3hUXTJNNPVibrerKcx5WkR1g==
