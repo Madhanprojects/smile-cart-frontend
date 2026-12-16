@@ -11,7 +11,13 @@ const useCartItemsStore = create(
       removeCartItem: slug => set(evolve({ cartItems: dissoc(slug) })),
       setSelectedQuantity: (slug, quantity) =>
         set(({ cartItems }) => {
+          console.log("Updating:", slug);
+          console.log("New quantity:", quantity);
+          console.log("Previous cart:", cartItems);
+
           if (quantity <= 0 && isNotEmpty(quantity)) {
+            console.log("REMOVING PRODUCT:", slug);
+
             return { cartItems: dissoc(slug, cartItems) };
           }
 

@@ -44,7 +44,7 @@ const ProductCard = ({ slug, imageUrl, name, availableQuantity }) => {
       <Button
         className="bg-neutral-800"
         label={t("buyNow")}
-        to={routes.checkout}
+        to={routes.checkOut}
       />
     </div>
   );

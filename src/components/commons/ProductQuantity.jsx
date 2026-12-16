@@ -25,7 +25,7 @@ const ProductQuantity = ({ slug }) => {
 
   const handleSetCount = event => {
     const { value } = event.target;
-    console.log(value);
+    console.log("INPUT CHANGED:", slug, value);
     const isNotValidInputQuantity = parseInt(value) > availableQuantity;
     console.log(value, "----", isNotValidInputQuantity);
     if (isNotValidInputQuantity) {
