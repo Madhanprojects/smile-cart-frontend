@@ -108,7 +108,7 @@
     "webpack-manifest-plugin": "^4.0.2",
     "workbox-webpack-plugin": "^6.4.1",
     "yup": "^0.32.11",
-    "zustand": "4.3.2"
+    "zustand": "^5.1.0"
   },
   "scripts": {
     "start": "node scripts/start.js",
