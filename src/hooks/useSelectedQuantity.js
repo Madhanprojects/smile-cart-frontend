@@ -1,11 +1,12 @@
 import { paths } from "ramda";
 import useCartItemsStore from "stores/useCartItemsStore";
-import { shallow } from "zustand/shallow";
+import { useShallow } from "zustand/react/shallow";
 
 const useSelectedQuantity = slug => {
   const [selectedQuantity, setSelectedQuantity] = useCartItemsStore(
-    paths([["cartItems", slug], ["setSelectedQuantity"]]),
-    shallow
+    useShallow(store =>
+      paths([["cartItems", slug], ["setSelectedQuantity"]])(store)
+    )
   );
 
   const updateSelectedQuantity = quantity =>

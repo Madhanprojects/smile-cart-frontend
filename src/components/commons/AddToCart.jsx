@@ -1,14 +1,15 @@
 import { Button } from "neetoui";
 import { isNil, paths } from "ramda";
 import useCartItemsStore from "stores/useCartItemsStore";
-import { shallow } from "zustand/shallow";
+import { useShallow } from "zustand/react/shallow";
 
 import ProductQuantity from "./ProductQuantity";
 
 const AddToCart = ({ slug, availableQuantity }) => {
   const [selectedQuantity, setSelectedQuantity] = useCartItemsStore(
-    paths([["cartItems", slug], ["setSelectedQuantity"]]),
-    shallow
+    useShallow(store =>
+      paths([["cartItems", slug], ["setSelectedQuantity"]])(store)
+    )
   );
 
   const handleClick = e => {

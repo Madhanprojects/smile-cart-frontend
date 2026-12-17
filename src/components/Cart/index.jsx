@@ -9,11 +9,12 @@ import { NoData } from "neetoui";
 import { isEmpty, keys } from "ramda";
 import useCartItemsStore from "stores/useCartItemsStore";
 import withTitle from "utils/withTitle";
+import { useShallow } from "zustand/react/shallow";
 
 import PriceCard from "./PriceCard";
 
 const Cart = () => {
-  const slugs = useCartItemsStore(store => keys(store.cartItems));
+  const slugs = useCartItemsStore(useShallow(store => keys(store.cartItems)));
 
   const { data: products = [], isLoading } = useFetchCartProducts(slugs);
   const totalMrp = cartTotalOf(products, MRP);

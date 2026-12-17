@@ -6,15 +6,16 @@ import { useShowProduct } from "hooks/reactQuery/useProductsApi";
 import { Button, Input, Toastr } from "neetoui";
 import { paths } from "ramda";
 import useCartItemsStore from "stores/useCartItemsStore";
-import { shallow } from "zustand/shallow";
+import { useShallow } from "zustand/react/shallow";
 
 const ProductQuantity = ({ slug }) => {
   const countInputFocus = useRef(null);
   const { data: product = {} } = useShowProduct(slug);
   const { availableQuantity } = product;
   const [selectedQuantity, setSelectedQuantity] = useCartItemsStore(
-    paths([["cartItems", slug], ["setSelectedQuantity"]]),
-    shallow
+    useShallow(store =>
+      paths([["cartItems", slug], ["setSelectedQuantity"]])(store)
+    )
   );
   const parsedSelectedQuantity = parseInt(selectedQuantity) || 0;
   const isNotValidQuantity = selectedQuantity >= availableQuantity;
